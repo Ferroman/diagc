@@ -68,14 +68,14 @@ jobs:
 
   # The `curl … | sh` installer, for real: it installs the published @diagc/cli from npm
   # (not this branch's code), once with the runner's own Node and once with a downloaded
-  # one, on both systems it supports. The unit test (packages/diagc/src/
-  # install-script.test.ts) covers its branches against stand-ins; this covers nodejs.org,
-  # npm and macOS's userland.
+  # one. The unit test (packages/diagc/src/install-script.test.ts) covers its branches
+  # against stand-ins; this covers nodejs.org and npm. macOS is temporarily omitted
+  # because GitHub-hosted macOS runners are not acquiring jobs.
   install-script:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
         node: [path, download]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
